@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">                                      
+  <title>Articles</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<h1>Articles</h1>
+<ul id="list"></ul>
+
+<script>
+$(function(){
+  $.getJSON("articles.json",data=>{
+    data.forEach(a=>{ll
+      $("#list").append(<li><b>${a.title}:</b> ${a.desc}</li>);
+    });
+  });
+});
+</script>
+</body>
+</html>

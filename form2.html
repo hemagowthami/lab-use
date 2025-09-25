@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AJAX Form Example</title>
+</head>
+<body>
+  <h1>AJAX Form Example</h1>
+
+  <form id="contactForm">
+    Name: <input type="text" name="name" required><br><br>
+    Email: <input type="email" name="email" required><br><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <h2>Saved Contacts</h2>
+  <ul id="contactList"></ul>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const list = document.getElementById("contactList");
+    let contacts = [];  // store in memory
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      let data = Object.fromEntries(new FormData(form));
+      contacts.push(data);
+      list.innerHTML = contacts.map(c => `<li>${c.name} — ${c.email}</li>`).join("");
+      form.reset();
+    });
+  </script>
+</body>
+</html>

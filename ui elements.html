@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>jQuery UI Elements</title>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+</head>
+<body>
+<h1>jQuery UI Elements</h1>
+
+<div id="tabs">
+  <ul>
+    <li><a href="#h">Home</a></li>
+    <li><a href="#m">More</a></li>
+  </ul>
+  <div id="h">
+    <p>Slider Value: <span id="val">50</span></p>
+    <div id="slider"></div><br>
+    <button id="open">Open Modal</button>
+  </div>
+  <div id="m"><p>More content...</p></div>
+</div>
+
+<div id="dialog" title="Modal Window"><p>This is a modal dialog using jQuery UI.</p></div>
+
+<script>
+$(function(){
+  $("#tabs").tabs();
+  $("#slider").slider({value:50,slide:(e,ui)=>$("#val").text(ui.value)});
+  $("#dialog").dialog({autoOpen:false,modal:true});
+  $("#open").click(()=>$("#dialog").dialog("open"));
+});
+</script>
+</body>
+</html>
